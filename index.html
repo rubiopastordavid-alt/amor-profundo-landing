@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amor Profundo – Ebook | Madurez Emocional TV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F7F4EF;
+      --ash:     #E8E3DA;
+      --charcoal:#1C1C1C;
+      --ink:     #3A3530;
+      --muted:   #7A756E;
+      --rose:    #C9826A;
+      --rose-lt: #E8C4B4;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(247,244,239,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ash);
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--charcoal); color: var(--cream);
+      padding: 0.55rem 1.4rem; border-radius: 2px;
+      font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      gap: 4rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .hero-text {}
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 5.6rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--charcoal);
+      margin-bottom: 1.8rem;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--rose);
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 480px; margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--charcoal); color: var(--cream);
+      padding: 1rem 2.2rem; border-radius: 2px;
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 600; color: var(--charcoal);
+    }
+    .price-tag small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 300; color: var(--muted);
+      display: block; letter-spacing: 0.05em;
+    }
+
+    /* ── BOOK MOCKUP ── */
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .book-wrap {
+      position: relative;
+      perspective: 900px;
+    }
+    .book {
+      width: 280px; height: 380px;
+      transform: rotateY(-18deg);
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease;
+      cursor: default;
+    }
+    .book:hover { transform: rotateY(-8deg); }
+    .book-cover {
+      width: 100%; height: 100%;
+      background: linear-gradient(145deg, var(--charcoal) 0%, #2e2825 100%);
+      border-radius: 4px 8px 8px 4px;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 2.5rem 2rem;
+      box-shadow:
+        -8px 0 20px rgba(0,0,0,0.35),
+        8px 8px 40px rgba(0,0,0,0.25);
+      position: relative; overflow: hidden;
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.06) 0%, transparent 100%);
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .book-cover-line {
+      width: 60px; height: 1px; background: var(--rose); margin-bottom: 1.8rem;
+    }
+    .book-cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--cream);
+      text-align: center; line-height: 1.2; margin-bottom: 0.6rem;
+    }
+    .book-cover-title em { font-style: italic; color: var(--rose-lt); }
+    .book-cover-sub {
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(247,244,239,0.4); text-align: center; margin-top: 1.6rem;
+    }
+    .book-cover-decor {
+      position: absolute; bottom: 2rem; right: 2rem;
+      width: 48px; height: 48px;
+      border: 1px solid rgba(201,130,106,0.3); border-radius: 50%;
+    }
+    .book-shadow {
+      position: absolute; bottom: -20px; left: 10%; right: 10%;
+      height: 30px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.3) 0%, transparent 70%);
+      filter: blur(8px);
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      max-width: 1200px; margin: 0 auto;
+      border: none; border-top: 1px solid var(--ash);
+    }
+
+    /* ── PROMISE STRIP ── */
+    .promise-strip {
+      background: var(--charcoal); color: var(--cream);
+      padding: 2.5rem 2.5rem;
+    }
+    .promise-strip-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      justify-content: center; align-items: center; text-align: center;
+    }
+    .promise-item { flex: 1; min-width: 180px; }
+    .promise-item .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 300; color: var(--rose);
+      display: block; line-height: 1;
+    }
+    .promise-item p {
+      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: rgba(247,244,239,0.55); margin-top: 0.4rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { max-width: 1200px; margin: 0 auto; padding: 6rem 2.5rem; }
+
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rose); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+      color: var(--charcoal); line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .section-body { color: var(--muted); max-width: 600px; font-size: 0.97rem; }
+
+    /* ── ABOUT BOOK ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-placeholder {
+      background: var(--ash); border-radius: 4px; aspect-ratio: 3/4;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-img-placeholder span {
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      color: var(--muted); letter-spacing: 0.08em;
+    }
+
+    /* ── WHAT YOU GET ── */
+    .what-bg { background: var(--ash); }
+    .what-bg section { padding: 6rem 2.5rem; }
+    .chapters-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .chapter-card {
+      background: var(--cream); border-radius: 4px;
+      padding: 2rem; border-top: 3px solid var(--rose);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .chapter-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .chapter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300; color: var(--ash);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .chapter-title {
+      font-size: 0.95rem; font-weight: 500; color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .chapter-desc { font-size: 0.85rem; color: var(--muted); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .testi-card {
+      background: var(--white); border-radius: 4px;
+      padding: 2rem; border: 1px solid var(--ash);
+    }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic; color: var(--charcoal);
+      line-height: 1.55; margin-bottom: 1.2rem;
+    }
+    .testi-author {
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--rose);
+    }
+
+    /* ── AUTHOR ── */
+    .author-grid { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: start; }
+    .author-avatar {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: var(--ash); border: 3px solid var(--rose-lt);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .author-avatar span { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--muted); }
+    .author-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 400; color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+    .author-role { font-size: 0.78rem; color: var(--rose); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+    .author-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.8; }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      background: var(--charcoal);
+      text-align: center; padding: 7rem 2.5rem;
+    }
+    .cta-final h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 300; color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .cta-final h2 em { font-style: italic; color: var(--rose); }
+    .cta-final p { color: rgba(247,244,239,0.55); margin-bottom: 2.5rem; font-size: 0.95rem; }
+    .cta-final .btn-primary { background: var(--rose); margin-bottom: 1rem; display: inline-block; }
+    .cta-final .btn-primary:hover { background: #b87060; }
+    .cta-final .price-tag { color: var(--cream); }
+    .cta-final .price-tag small { color: rgba(247,244,239,0.4); }
+    .guarantee {
+      margin-top: 1.5rem; font-size: 0.78rem; color: rgba(247,244,239,0.35);
+      letter-spacing: 0.05em;
+    }
+    .guarantee span { color: var(--rose-lt); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(255,255,255,0.3);
+      text-align: center; padding: 2rem 1.5rem;
+      font-size: 0.75rem; letter-spacing: 0.06em;
+    }
+    footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    footer a:hover { color: var(--rose); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { grid-template-columns: 1fr; padding: 6rem 1.25rem 3rem; gap: 3rem; text-align: center; }
+      .hero-sub { margin: 0 auto 2.5rem; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+      .book { width: 200px; height: 270px; transform: rotateY(-10deg); }
+      .about-grid, .author-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.25rem; }
+      .promise-strip-inner { gap: 2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">Madurez Emocional TV</a>
+    <a href="#comprar" class="nav-cta">Obtener el ebook</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Nuevo ebook · Madurez Emocional TV</span>
+      <h1>Amor<br /><em>Profundo</em></h1>
+      <p class="hero-sub">
+        Crea hábitos que transformen tus relaciones y alcanza metas que te acerquen a la vida que mereces vivir. Un camino real hacia el amor consciente.
+      </p>
+      <div class="hero-actions">
+        <a href="#comprar" class="btn-primary">Quiero este ebook</a>
+        <div class="price-tag">
+          €12,99
+          <small>Acceso inmediato · PDF descargable</small>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="book-wrap">
+        <div class="book">
+          <div class="book-cover">
+            <div class="book-cover-line"></div>
+            <div class="book-cover-title">Amor<br /><em>Profundo</em></div>
+            <div class="book-cover-sub">Madurez Emocional TV</div>
+            <div class="book-cover-decor"></div>
+          </div>
+        </div>
+        <div class="book-shadow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMISE STRIP -->
+  <div class="promise-strip">
+    <div class="promise-strip-inner">
+      <div class="promise-item">
+        <span class="num">7</span>
+        <p>Capítulos transformadores</p>
+      </div>
+      <div class="promise-item">
+        <span class="num">+30</span>
+        <p>Ejercicios prácticos</p>
+      </div>
+      <div class="promise-item">
+        <span class="num">100%</span>
+        <p>Aplicable desde el día uno</p>
+      </div>
+      <div class="promise-item">
+        <span class="num">∞</span>
+        <p>Acceso permanente</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="libro">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">¿De qué trata?</p>
+        <h2 class="section-title">No es un libro sobre el amor.<br />Es un libro sobre <em style="font-style:italic; font-family:'Cormorant Garamond',serif; color:var(--rose);">ti</em>.</h2>
+        <p class="section-body">
+          El amor profundo no llega por casualidad: se construye. En este ebook descubrirás cómo los hábitos emocionales que repites cada día determinan la calidad de tus vínculos, y aprenderás a reemplazar los patrones que te limitan por nuevas formas de relacionarte contigo mismo y con los demás.
+        </p>
+        <br />
+        <p class="section-body">
+          Basado en el contenido del canal <strong>Madurez Emocional TV</strong>, este ebook va más allá del video: te da estructura, ejercicios y un camino claro para aplicar lo que ya intuyes.
+        </p>
+      </div>
+      <div class="about-img-placeholder">
+        <span>Tu imagen aquí</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WHAT YOU GET -->
+  <div class="what-bg">
+    <section id="contenido">
+      <p class="section-label">Qué aprenderás</p>
+      <h2 class="section-title">Un recorrido por 7 capítulos<br />que cambian perspectivas</h2>
+      <div class="chapters-grid">
+        <div class="chapter-card">
+          <div class="chapter-num">01</div>
+          <div class="chapter-title">Las raíces del amor</div>
+          <div class="chapter-desc">Entiende de dónde vienen tus patrones afectivos y cómo te afectan hoy.</div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-num">02</div>
+          <div class="chapter-title">Hábitos que conectan</div>
+          <div class="chapter-desc">Rutinas diarias para construir vínculos sanos y duraderos.</div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-num">03</div>
+          <div class="chapter-title">Metas desde el amor</div>
+          <div class="chapter-desc">Aprende a establecer objetivos alineados con tus valores emocionales más profundos.</div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-num">04</div>
+          <div class="chapter-title">Gestión emocional</div>
+          <div class="chapter-desc">Herramientas para regular lo que sientes sin suprimir ni explotar.</div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-num">05</div>
+          <div class="chapter-title">Comunicación consciente</div>
+          <div class="chapter-desc">Habla desde la madurez, escucha desde la presencia.</div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-num">06</div>
+          <div class="chapter-title">Límites y libertad</div>
+          <div class="chapter-desc">Cómo poner límites sanos que fortalecen, no que alejan.</div>
+        </div>
+        <div class="chapter-card">
+          <div class="chapter-num">07</div>
+          <div class="chapter-title">Tu plan de vida emocional</div>
+          <div class="chapter-desc">Cierra el ebook con un plan personalizado para los próximos 90 días.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonios">
+    <p class="section-label">Lo que dicen</p>
+    <h2 class="section-title">Personas que ya han dado el paso</h2>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <p class="testi-quote">"Por fin un contenido que va más allá de los consejos genéricos. Me ayudó a entender mis patrones y cambiarlos de verdad."</p>
+        <span class="testi-author">— María G., seguidora del canal</span>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Los ejercicios del capítulo 3 me cambiaron la manera de fijarme metas. Increíblemente práctico y profundo al mismo tiempo."</p>
+        <span class="testi-author">— Andrés T., suscriptor</span>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Lo leí en un fin de semana y ya en la primera semana noté cambios. No sabía que necesitaba esto con tanta urgencia."</p>
+        <span class="testi-author">— Laura M., comunidad MET</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- AUTHOR -->
+  <section id="autor">
+    <p class="section-label">Quién lo escribe</p>
+    <div class="author-grid">
+      <div class="author-avatar"><span>Tu foto</span></div>
+      <div>
+        <div class="author-name">Madurez Emocional TV</div>
+        <div class="author-role">Canal de Educación Emocional · YouTube</div>
+        <p class="author-bio">
+          Detrás de Madurez Emocional TV hay una misión clara: ayudar a las personas a crecer emocionalmente con contenido honesto, práctico y profundo. Con miles de suscriptores que han transformado su manera de relacionarse, este ebook es la extensión natural de ese camino — más estructura, más profundidad, más impacto.
+        </p>
+        <br />
+        <p class="author-bio" style="font-size:0.85rem; color:var(--rose);">
+          ✦ Actualiza este texto con tu historia personal para conectar aún más con tu audiencia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-final" id="comprar">
+    <h2>Empieza hoy tu camino<br />hacia el <em>amor profundo</em></h2>
+    <p>Un solo pago. Acceso instantáneo. Sin complicaciones.</p>
+    <a href="TU_ENLACE_HOTMART_AQUÍ" class="btn-primary">Obtener Amor Profundo por €12,99</a>
+    <div class="price-tag">
+      €12,99
+      <small>PDF descargable · Acceso inmediato · Pago seguro vía Hotmart</small>
+    </div>
+    <p class="guarantee">
+      <span>✦ Garantía de 7 días</span> — Si no es para ti, te devolvemos el dinero sin preguntas.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 Madurez Emocional TV · Todos los derechos reservados ·
+      <a href="#">Política de privacidad</a> ·
+      <a href="#">Términos y condiciones</a>
+    </p>
+  </footer>
+
+</body>
+</html>
